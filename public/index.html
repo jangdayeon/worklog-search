@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Worklog Search</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel panel-input">
+        <div class="panel-header">
+          <p class="eyebrow">Write</p>
+          <h1>Worklog Insert</h1>
+        </div>
+        <form id="entry-form" class="form-grid">
+          <label>
+            제목
+            <input id="title" name="title" type="text" required maxlength="120" placeholder="예: Kafka consumer 장애 분석" />
+          </label>
+          <label>
+            링크(text)
+            <input id="link" name="link" type="text" placeholder="예: https://notion.so/..." />
+          </label>
+          <label>
+            태그 선택
+            <div id="tag-pool" class="tag-pool"></div>
+          </label>
+          <label>
+            태그 추가
+            <div class="tag-add-wrap">
+              <input id="new-tag" type="text" placeholder="예: backend" />
+              <button type="button" id="add-tag" class="ghost">추가</button>
+            </div>
+          </label>
+          <label>
+            Content (Markdown + 코드블록)
+            <textarea id="content" name="content" required rows="14" placeholder="```js\nconsole.log('hello')\n```"></textarea>
+          </label>
+          <button type="submit" class="primary">저장</button>
+        </form>
+        <p id="save-status" class="status"></p>
+      </section>
+
+      <section class="panel panel-search">
+        <div class="panel-header">
+          <p class="eyebrow">Find</p>
+          <h2>Search</h2>
+        </div>
+        <form id="search-form" class="search-row">
+          <input id="search-q" type="text" placeholder="제목/내용/링크 검색" />
+          <button type="submit" class="primary">검색</button>
+        </form>
+        <div id="search-tags" class="tag-pool search-tags"></div>
+        <section id="results" class="results"></section>
+      </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/javascript.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/typescript.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js"></script>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
